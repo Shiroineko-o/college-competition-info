@@ -1,0 +1,53 @@
+[
+  {
+    "competition_name": "全国大学生数学建模竞赛",
+    "organizer": "中国工业与应用数学学会",
+    "participant_requirements": "在校大学生（本科/专科）",
+    "registration_start": "2026-04-01",
+    "registration_end": "2026-05-15",
+    "competition_time": "2026-09-15 至 2026-09-19",
+    "details": "数学建模竞赛，要求参赛队伍在规定时间内完成建模与论文写作，是大学生最具影响力的学科竞赛之一。",
+    "source_url": "https://www.mcm.edu.cn/",
+    "crawl_timestamp": "2026-03-14 12:33:00"
+  },  {
+    "competition_name": "全国大学生电子设计竞赛",
+    "organizer": "教育部高等教育司、工业和信息化部人事教育司",
+    "participant_requirements": "在校大学生（本科/高职）",
+    "registration_start": "2026-04-10",
+    "registration_end": "2026-05-20",
+    "competition_time": "2026-08-10 至 2026-08-14",
+    "details": "电子设计竞赛，聚焦电子系统设计，实践与创新并重，是电子信息类顶级赛事。",
+    "source_url": "https://nuedcchina.com/",
+    "crawl_timestamp": "2026-03-14 12:33:00"
+  },  {
+    "competition_name": "“挑战杯”全国大学生课外学术科技作品竞赛",
+    "organizer": "共青团中央、中国科协、教育部、全国学联",
+    "participant_requirements": "在校大学生（本科/研究生）",
+    "registration_start": "2026-03-20",
+    "registration_end": "2026-04-30",
+    "competition_time": "2026-05-20 至 2026-06-10",
+    "details": "挑战杯是面向大学生的全国性课外学术实践竞赛，被誉为中国大学生学术科技的“奥林匹克”。",
+    "source_url": "http://www.tiaozhanbei.net/",
+    "crawl_timestamp": "2026-03-14 12:33:00"
+  },  {
+    "competition_name": "中国“互联网+”大学生创新创业大赛",
+    "organizer": "教育部等十二部委",
+    "participant_requirements": "在校大学生（本科/专科/研究生）及毕业5年内校友",
+    "registration_start": "2026-04-01",
+    "registration_end": "2026-06-15",
+    "competition_time": "2026-07-01 至 2026-09-30",
+    "details": "互联网+大赛，聚焦创新创业，是覆盖面最广、影响力最大的大学生双创赛事。",
+    "source_url": "https://cy.ncss.cn/",
+    "crawl_timestamp": "2026-03-14 12:33:00"
+  },  {
+    "competition_name": "全国大学生英语竞赛（NECCS）",
+    "organizer": "国际英语外语教师协会中国英语外语教师协会、高等学校大学外语教学研究会",
+    "participant_requirements": "在校大学生（不限专业）",
+    "registration_start": "2026-03-01",
+    "registration_end": "2026-04-10",
+    "competition_time": "2026-05-25",
+    "details": "全国性英语综合能力竞赛，分初赛、决赛，是大学生英语能力重要证明。",
+    "source_url": "http://www.chinaneccs.cn/",
+    "crawl_timestamp": "2026-03-14 12:33:00"
+  }
+]

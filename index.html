@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大学生竞赛信息检索</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .search-box {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #search-input {
+            padding: 8px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        #search-btn {
+            padding: 8px 16px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        #search-btn:hover {
+            background-color: #0056b3;
+        }
+        .competition-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .competition-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .competition-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+        .competition-info div {
+            margin-bottom: 4px;
+        }
+        .competition-link {
+            display: inline-block;
+            margin-top: 8px;
+            color: #007bff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .competition-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>大学生竞赛信息检索</h1>
+    <div class="search-box">
+        <input type="text" id="search-input" placeholder="搜索竞赛名称或主办单位...">
+        <button id="search-btn">搜索</button>
+    </div>
+    <div id="competitions-container">
+        <!-- 竞赛卡片将在这里动态插入 -->
+    </div>
+
+    <script>
+        // 加载竞赛数据
+        async function loadCompetitions() {
+            try {
+                const response = await fetch('data/competitions.json');
+                if (!response.ok) {
+                    throw new Error('无法加载竞赛数据');
+                }
+                const competitions = await response.json();
+                return competitions;
+            } catch (error) {
+                console.error('加载数据出错:', error);
+                return [];
+            }
+        }
+
+        // 渲染竞赛卡片
+        function renderCompetitions(competitions) {
+            const container = document.getElementById('competitions-container');
+            container.innerHTML = '';
+
+            if (competitions.length === 0) {
+                container.innerHTML = '<p>暂无竞赛信息</p>';
+                return;
+            }
+
+            competitions.forEach(comp => {
+                const card = document.createElement('div');
+                card.className = 'competition-card';
+
+                card.innerHTML = `
+                    <div class="competition-title">${comp.competition_name}</div>
+                    <div class="competition-info">
+                        <div><strong>主办单位:</strong> ${comp.organizer}</div>
+                        <div><strong>参赛对象:</strong> ${comp.participant_requirements}</div>
+                        <div><strong>报名开始:</strong> ${comp.registration_start}</div>
+                        <div><strong>报名结束:</strong> ${comp.registration_end}</div>
+                        <div><strong>比赛时间:</strong> ${comp.competition_time}</div>
+                        <div><strong>爬取时间:</strong> ${comp.crawl_timestamp}</div>
+                    </div>
+                    <div class="competition-link">
+                        <a href="${comp.source_url}" target="_blank">查看原文链接</a>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // 搜索功能
+        function setupSearch() {
+            const searchInput = document.getElementById('search-input');
+            const searchBtn = document.getElementById('search-btn');
+
+            function performSearch() {
+                const keyword = searchInput.value.toLowerCase().trim();
+                loadCompetitions().then(competitions => {
+                    const filtered = competitions.filter(comp => 
+                        comp.competition_name.toLowerCase().includes(keyword) || 
+                        comp.organizer.toLowerCase().includes(keyword)
+                    );
+                    renderCompetitions(filtered);
+                });
+            }
+
+            searchBtn.addEventListener('click', performSearch);
+            searchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') performSearch();
+            });
+        }
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', () => {
+            setupSearch();
+            loadCompetitions().then(renderCompetitions);
+        });
+    </script>
+</body>
+</html>
